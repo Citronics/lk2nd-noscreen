@@ -45,6 +45,12 @@ static bool mdp_setup_cont_splash(void)
 	 * are not enabled. Check if the MDP power domain (GDSC) is enabled
 	 * to try to avoid crashing if the clocks are disabled.
 	 */
+
+
+	// hack by brock to skip screen init & avoid crash
+	return;
+
+
 	if (!(readl(MDP_GDSCR) & GDSC_POWER_ON_BIT)) {
 		dprintf(CRITICAL, "No continuous splash: MDP GDSC is not enabled\n");
 		return false;
