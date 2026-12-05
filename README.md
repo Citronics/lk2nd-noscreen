@@ -1,3 +1,25 @@
+# lk2nd-noscreen (Citronics)
+
+This fork of lk2nd boots a Fairphone 2 that has no display, such as the
+Fairphone 2 module of the Citronics Limeboard: stock lk2nd crashes during the
+display setup. Lime boards are delivered with it in their `boot` partition.
+
+Install or restore it from the stock bootloader's fastboot mode (Limeboard:
+Debug mode, `DWN` and `TRIG` pins of the FP2 connector shorted at power-up),
+with the image of the
+[20.0-noscreen release](https://github.com/Citronics/lk2nd-noscreen/releases/tag/20.0-noscreen):
+
+```sh
+fastboot flash boot lk2nd-20.0-hack-noscreen.img
+```
+
+It boots the Citronics Debian, Ubuntu and RaspAP images. The
+[Citronics U-Boot](https://github.com/Citronics/u-boot/blob/main/citronics/README.md)
+is the alternative that also falls back to the previous kernel after a failed
+update. The rest of this file is the upstream lk2nd README.
+
+---
+
 ![An image of multiple devices showing lk2nd menu](Documentation/.assets/header.jpg)
 
 # lk2nd
